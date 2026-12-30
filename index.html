@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <button id="sound" aria-label="Toggle sound">🔊</button>
+
+  <!-- 1. Name -->
+  <section id="s-name" class="screen active">
+    <div class="box">
+      <div class="emoji">💌</div>
+      <h1>A secret surprise!</h1>
+      <p>First, tell me your name</p>
+      <form id="nameForm">
+        <input id="nameInput" type="text" placeholder="Type your name..." maxlength="20" autocomplete="off" aria-label="Your name">
+        <p>Who are you to me?</p>
+        <div class="relations">
+          <label><input type="radio" name="relation" value="friend" checked><span>🤝 Friend</span></label>
+          <label><input type="radio" name="relation" value="family"><span>🏠 Family</span></label>
+          <label><input type="radio" name="relation" value="sister"><span>👧 Sister</span></label>
+          <label><input type="radio" name="relation" value="brother"><span>👦 Brother</span></label>
+          <label><input type="radio" name="relation" value="parents"><span>🙏 Mom / Dad</span></label>
+          <label><input type="radio" name="relation" value="love"><span>❤️ Love</span></label>
+          <label><input type="radio" name="relation" value="teacher"><span>📚 Teacher</span></label>
+          <label><input type="radio" name="relation" value="other"><span>✨ Other</span></label>
+        </div>
+        <button type="submit" class="btn">Next ➜</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Gift box -->
+  <section id="s-box" class="screen">
+    <h2 id="boxTitle"></h2>
+    <div id="gift" class="gift">
+      <div class="lid"><div class="bow">🎀</div></div>
+      <div class="base"></div>
+    </div>
+    <button id="openBtn" class="btn">🎁 Open</button>
+  </section>
+
+  <!-- 3. Happy New Year -->
+  <section id="s-wish" class="screen">
+    <h1 class="title" id="title"></h1>
+    <div class="year">2027</div>
+    <h2>💖 <span class="user"></span> 💖</h2>
+    <p id="typed" class="typed"></p>
+    <p id="countdown" class="gold"></p>
+    <p class="hint">✨ Tap anywhere for fireworks, pop the balloons ✨</p>
+    <button id="toPuzzle" class="btn">Play the Puzzle 🧩</button>
+  </section>
+
+  <!-- 4. Puzzle -->
+  <section id="s-puzzle" class="screen">
+    <h2>Puzzle Time 🧩</h2>
+    <p><span class="user"></span>, arrange the tiles from 1 to 8.<br>Tap a tile next to the empty space.</p>
+    <div id="puzzle"></div>
+    <p>Moves: <b id="moves">0</b></p>
+    <p id="solved" class="gold"></p>
+    <div>
+      <button id="shuffle" class="btn ghost">Shuffle</button>
+      <button id="puzzleNext" class="btn">Skip ➜</button>
+    </div>
+  </section>
+
+  <!-- 5. Sweet wishes -->
+  <section id="s-sweet" class="screen">
+    <h2>Tap each card 💖</h2>
+    <div id="sweet" class="grid two"></div>
+    <p id="sweetDone" class="gold"></p>
+    <button id="toLessons" class="btn">Next ➜</button>
+  </section>
+
+  <!-- 6. Eight cards -->
+  <section id="s-cards" class="screen">
+    <h2><span class="user"></span>'s 2027 Cards</h2>
+    <p>Opened: <b id="opened">0</b> / 8</p>
+    <div id="cards" class="grid four"></div>
+    <p id="allDone" class="gold"></p>
+    <button id="toSong" class="btn hidden">Next 🎵</button>
+  </section>
+
+  <!-- 7. Song -->
+  <section id="s-song" class="screen">
+    <h2>A Song For You, <span class="user"></span> 🎶</h2>
+    <div id="disc" class="disc">💿</div>
+    <p class="gold greet"></p>
+    <button id="playSong" class="btn ghost">Play / Stop Song</button>
+    <button id="toVideo" class="btn">Next: Video ▶</button>
+  </section>
+
+  <!-- 8. Video -->
+  <section id="s-video" class="screen">
+    <h2>Celebrate With Us 📺</h2>
+    <div id="videoBox"></div>
+    <a id="ytLink" class="btn ghost" target="_blank" rel="noopener">Watch on YouTube</a>
+    <button id="toThanks" class="btn">Next ➜</button>
+  </section>
+
+  <!-- 9. Thank you -->
+  <section id="s-thanks" class="screen">
+    <div class="box wide">
+      <h1>Thank You, <span class="user"></span>! 🙏</h1>
+      <p><span class="greet gold"></span><br>I hope you enjoy the New Year 2027. Set your goal and work for it with <b>clarity, consistency and hard work</b>.</p>
+      <p>I pray to God that you achieve everything you try for in 2027.</p>
+      <p><b>Start today, not tomorrow. Forget the past and move forward.</b> 🚀</p>
+      <button id="replayBtn" class="btn">↻ Play again</button>
+    </div>
+  </section>
+
+  <footer>© 2026 Stitched by arjunmurmu191</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

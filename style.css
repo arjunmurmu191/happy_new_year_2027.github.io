@@ -1,0 +1,88 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  min-height: 100vh; overflow-x: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: #fff; text-align: center;
+  background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+#sound { position: fixed; top: 12px; right: 12px; z-index: 10; font-size: 1.4rem; background: none; border: 0; cursor: pointer; }
+
+.screen { display: none; min-height: 100vh; padding: 40px 16px 60px; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.screen.active { display: flex; animation: appear .7s ease; }
+@keyframes appear { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+
+.box { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 24px; padding: 32px 24px; width: min(360px, 100%); backdrop-filter: blur(8px); }
+.box h1, .box p { margin-bottom: 12px; }
+.emoji { font-size: 3.5rem; }
+input[type="text"] { width: 100%; padding: 14px; border: 0; border-radius: 30px; text-align: center; font-size: 1.05rem; margin-bottom: 14px; }
+
+.btn { border: 0; border-radius: 40px; padding: 14px 36px; font-size: 1.1rem; font-weight: bold; color: #fff; cursor: pointer; background: linear-gradient(45deg, #ff416c, #ff9a3c); box-shadow: 0 6px 20px rgba(255,65,108,.5); transition: transform .2s; }
+.btn:hover { transform: scale(1.08); }
+
+.shake { animation: shake .35s 3; }
+@keyframes shake { 25% { transform: translateX(-10px) rotate(-3deg); } 75% { transform: translateX(10px) rotate(3deg); } }
+
+footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 8px; font-size: .8rem; color: #ffffffb3; background: #0f0c29cc; pointer-events: none; }
+
+/* Relation buttons */
+.relations { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.relations label { position: relative; cursor: pointer; }
+.relations input { position: absolute; opacity: 0; }
+.relations span { display: block; padding: 8px 14px; border-radius: 30px; border: 2px solid #ffffff55; }
+.relations input:checked + span { background: #ffd700; border-color: #ffd700; color: #1a1035; font-weight: bold; }
+.relations input:focus-visible + span { outline: 2px solid #00e5ff; }
+
+/* Gift box */
+.gift { position: relative; width: 180px; height: 180px; margin-top: 40px; cursor: pointer; animation: bounce 1.6s infinite; }
+.base, .lid { position: absolute; background: #e63962; }
+.base { bottom: 0; left: 10px; width: 160px; height: 130px; border-radius: 0 0 14px 14px; }
+.lid { top: 18px; left: 0; width: 180px; height: 40px; border-radius: 10px; background: #ff4f79; z-index: 2; transition: transform .8s, opacity .8s; }
+.base::after, .lid::after { content: ""; position: absolute; left: 50%; top: 0; width: 28px; height: 100%; margin-left: -14px; background: #ffd700; }
+.bow { position: absolute; top: -48px; width: 100%; font-size: 3rem; }
+.gift.open { animation: shake .3s 3; }
+.gift.open .lid { transform: translateY(-160px) rotate(35deg); opacity: 0; transition-delay: .9s; }
+@keyframes bounce { 50% { transform: translateY(-14px); } }
+
+/* Wish screen */
+.title { font-size: clamp(2.2rem, 9vw, 4.5rem); line-height: 1.2; }
+.title span { display: inline-block; animation: wave 1.5s infinite; text-shadow: 0 0 18px #ff9a3c; }
+@keyframes wave { 50% { transform: translateY(-14px); color: #ffd700; } }
+.year { font-size: clamp(4.5rem, 24vw, 10rem); font-weight: 900; background: linear-gradient(90deg, #ffd700, #ff416c, #00e5ff, #ffd700); background-size: 300%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+@keyframes shine { to { background-position: 300%; } }
+.typed { max-width: 460px; min-height: 5em; font-size: 1.15rem; line-height: 1.6; }
+.gold { font-weight: bold; color: #ffd700; }
+.hint { opacity: .7; font-size: .9rem; }
+
+/* Puzzle */
+#puzzle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(300px, 100%); }
+.tile { aspect-ratio: 1; border: 0; border-radius: 14px; font-size: 2rem; font-weight: bold; color: #1a1035; cursor: pointer; background: linear-gradient(135deg, #7ee8fa, #80ff72); }
+.tile.correct { background: linear-gradient(135deg, #ffd86b, #ffab4c); }
+.tile.empty { visibility: hidden; }
+
+/* Flip cards */
+.grid { display: grid; gap: 14px; width: 100%; justify-content: center; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 170px)); }
+.grid.four { grid-template-columns: repeat(2, minmax(0, 200px)); }
+@media (min-width: 750px) { .grid.four { grid-template-columns: repeat(4, minmax(0, 200px)); } }
+.flip { height: 220px; background: none; border: 0; perspective: 800px; cursor: pointer; color: #fff; font: inherit; }
+.two .flip { height: 160px; }
+.inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s; }
+.flip.on .inner { transform: rotateY(180deg); }
+.front, .back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.front { font-weight: bold; background: linear-gradient(135deg, #7f5af0, #2cb1bc); }
+.icon { font-size: 3.2rem; }
+.back { transform: rotateY(180deg); background: linear-gradient(135deg, #c2185b, #d35400); font-size: .92rem; line-height: 1.4; }
+
+/* Song, video, buttons */
+.disc { font-size: 7rem; }
+.disc.spin { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#videoBox { width: min(640px, 100%); }
+#videoBox iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; }
+.btn.ghost { background: transparent; border: 2px solid #ffffff66; box-shadow: none; }
+a.btn { text-decoration: none; }
+.wide { width: min(520px, 100%); }
+.hidden { display: none; }
+
+.balloon { position: fixed; bottom: -80px; font-size: 3rem; z-index: 6; cursor: pointer; animation: fly linear forwards; }
+@keyframes fly { to { transform: translateY(-120vh) rotate(20deg); } }
