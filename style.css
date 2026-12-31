@@ -84,5 +84,17 @@ a.btn { text-decoration: none; }
 .wide { width: min(520px, 100%); }
 .hidden { display: none; }
 
+/* Song chooser */
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.controls .btn { padding: 12px 22px; }
+.songs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: min(640px, 100%); }
+.song { flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 18px; border: 2px solid #ffffff44; background: #ffffff14; color: #fff; font: inherit; cursor: pointer; }
+.song.on { border-color: #ffd700; background: #ffd70033; }
+.song small { opacity: .75; }
+#player { width: min(640px, 100%); }
+#player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; }
+#player audio { width: 100%; }
+#player a { color: #ffd700; display: inline-block; margin-top: 8px; }
+
 .balloon { position: fixed; bottom: -80px; font-size: 3rem; z-index: 6; cursor: pointer; animation: fly linear forwards; }
 @keyframes fly { to { transform: translateY(-120vh) rotate(20deg); } }
