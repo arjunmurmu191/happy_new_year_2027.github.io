@@ -88,9 +88,17 @@
   <!-- 7. Song -->
   <section id="s-song" class="screen">
     <h2>A Song For You, <span class="user"></span> 🎶</h2>
+    <p>Choose your song</p>
+    <div id="songList" class="songs"></div>
     <div id="disc" class="disc">💿</div>
+    <h3 id="songName">Tap a song to play</h3>
+    <div id="player"></div>
     <p class="gold greet"></p>
-    <button id="playSong" class="btn ghost">Play / Stop Song</button>
+    <div class="controls">
+      <button id="startSong" class="btn">▶ Start</button>
+      <button id="pauseSong" class="btn ghost">⏸ Pause</button>
+      <button id="stopSong" class="btn ghost">⏹ Stop</button>
+    </div>
     <button id="toVideo" class="btn">Next: Video ▶</button>
   </section>
 
