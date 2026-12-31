@@ -1,6 +1,11 @@
 // ---------- Your settings ----------
 const YOUTUBE_LINK = "https://youtu.be/NP85uZljDEg?si=lgPKiWjyK31X96GF"; // paste your YouTube video link between the quotes
-const SONG_FILE = "";    // optional: "song.mp3" kept in the same folder
+// Songs: "youtube" is the video ID. To use your own audio file, set "file", e.g. "song1.mp3"
+const SONGS = [
+  { title: "See You Again", artist: "Wiz Khalifa ft. Charlie Puth", youtube: "m4iPSPoe1Y8", file: "See You Again ft. Charlie Puth.mp3" },
+  { title: "Night Changes", artist: "One Direction", youtube: "syFZfO_wfMQ", file: "One Direction-Night Changes.mp3" },
+  { title: "Auld Lang Syne", artist: "New Year tune (instrumental)", youtube: "", file: "" }
+];
 
 // ---------- A message for each relation ----------
 const messages = {
@@ -57,6 +62,7 @@ $("sound").onclick = () => {
   $("sound").textContent = soundOn ? "🔊" : "🔇";
   if (master) master.gain.value = soundOn ? 1 : 0;
   if (mp3) mp3.muted = !soundOn;
+  if (!soundOn && $("player").querySelector("iframe")) stopSong();
 };
 
 // ---------- 1. Name ----------
@@ -303,31 +309,85 @@ function setPlaying(on) {
   $("disc").classList.toggle("spin", on);
 }
 function stopSong() {
-  clearTimeout(songTimer);
-  notes.forEach(n => n.stop());
+  notes.forEach(n => { n.onended = null; n.stop(); });
   notes = [];
   if (mp3) mp3.pause();
+  mp3 = null;
+  $("player").innerHTML = ""; // removes the YouTube player
+  if (audio) audio.resume(); // in case the tune was paused
   setPlaying(false);
 }
-function playSong() {
-  stopSong();
-  setPlaying(true);
-  if (SONG_FILE) {
-    mp3 = new Audio(SONG_FILE);
-    mp3.muted = !soundOn;
-    mp3.onended = () => setPlaying(false);
-    mp3.play().catch(() => setPlaying(false));
-    return;
-  }
+let currentSong = null;
+// sends play, pause or stop to the YouTube player
+function youtube(command) {
+  const frame = $("player").querySelector("iframe");
+  if (frame) frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: command, args: [] }), "*");
+  return Boolean(frame);
+}
+function startSong() {
+  if (!currentSong) { $("songName").textContent = "Choose a song first 🎵"; return; }
+  if (youtube("playVideo")) setPlaying(true);
+  else if (mp3) mp3.play().catch(() => setPlaying(false));
+  else if (notes.length) { audio.resume(); setPlaying(true); } // continue the tune
+  else playSong(currentSong);
+}
+function pauseSong() {
+  if (mp3) mp3.pause();
+  else if (notes.length) audio.suspend();
+  else youtube("pauseVideo");
+  setPlaying(false);
+}
+// Stop: go back to the beginning
+function resetSong() {
+  if (youtube("stopVideo")) setPlaying(false);
+  else if (mp3) { mp3.pause(); mp3.currentTime = 0; }
+  else stopSong();
+}
+function playTune() {
   let delay = 0.1;
   for (const [freq, beats] of melody) {
     notes.push(beep(freq, delay, beats * 0.5));
     delay += beats * 0.5;
   }
-  songTimer = setTimeout(() => setPlaying(false), delay * 1000);
+  notes[notes.length - 1].onended = () => { notes = []; setPlaying(false); };
 }
-$("toSong").onclick = () => { show("s-song"); playSong(); };
-$("playSong").onclick = () => playing ? stopSong() : playSong();
+function playSong(song) {
+  stopSong();
+  currentSong = song;
+  $("songName").textContent = `${song.title} · ${song.artist}`;
+  if (!soundOn) { // picking a song turns the sound back on
+    $("sound").click();
+  }
+  setPlaying(true);
+  if (song.file) {
+    mp3 = new Audio(song.file);
+    mp3.controls = true;
+    mp3.onplay = () => setPlaying(true);
+    mp3.onpause = mp3.onended = () => setPlaying(false);
+    mp3.onerror = () => { $("songName").textContent = `File not found: ${song.file}`; setPlaying(false); };
+    $("player").appendChild(mp3);
+    mp3.play().catch(() => setPlaying(false));
+  } else if (song.youtube) {
+    $("player").innerHTML = `<iframe src="https://www.youtube.com/embed/${song.youtube}?autoplay=1&enablejsapi=1&cc_load_policy=1&playsinline=1" title="${song.title}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      <a href="https://youtu.be/${song.youtube}" target="_blank" rel="noopener">Open on YouTube</a>`;
+  } else {
+    playTune();
+  }
+}
+$("songList").replaceChildren(...SONGS.map(song => {
+  const b = document.createElement("button");
+  b.className = "song";
+  b.innerHTML = `<b>🎵 ${song.title}</b><small>${song.artist}</small>`;
+  b.onclick = () => {
+    document.querySelectorAll(".song").forEach(x => x.classList.toggle("on", x === b));
+    playSong(song);
+  };
+  return b;
+}));
+$("toSong").onclick = () => show("s-song");
+$("startSong").onclick = startSong;
+$("pauseSong").onclick = pauseSong;
+$("stopSong").onclick = resetSong;
 
 // ---------- 8 and 9. Video and thank you ----------
 $("toVideo").onclick = () => {
@@ -354,6 +414,9 @@ $("replayBtn").onclick = () => {
   opening = false;
   $("gift").classList.remove("open");
   $("nameInput").value = "";
+  $("songName").textContent = "Tap a song to play";
+  currentSong = null;
+  document.querySelectorAll(".song").forEach(x => x.classList.remove("on"));
   show("s-name");
 };
 
