@@ -1,5 +1,5 @@
 // ---------- Your settings ----------
-const YOUTUBE_LINK = ""; // paste your YouTube video link between the quotes
+const YOUTUBE_LINK = "https://youtu.be/NP85uZljDEg?si=lgPKiWjyK31X96GF"; // paste your YouTube video link between the quotes
 const SONG_FILE = "";    // optional: "song.mp3" kept in the same folder
 
 // ---------- A message for each relation ----------
