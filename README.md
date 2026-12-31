@@ -1,5 +1,3 @@
-# happy_new_year_2027.github.io
- I am Arjun Murmu Wish you the happy new year 2027
 # 🎉 Happy New Year 2027: Interactive Wishing Website
 
 A small interactive website that wishes friends, family and visitors a happy 2027. The visitor enters a name, chooses a relation, opens a gift, plays a puzzle and reveals message cards.
@@ -12,7 +10,7 @@ A small interactive website that wishes friends, family and visitors a happy 202
 - Animated gift box, fireworks, balloons and typing effect
 - 3×3 sliding number puzzle with a move counter, shuffle and skip
 - 4 sweet wish cards and 8 cards on lessons, career, motivation and more
-- Sound effects, a New Year song and a mute button
+- Sound effects, a choice of songs and a mute button
 - Optional YouTube video
 - Works on phones and computers
 
@@ -47,7 +45,7 @@ flowchart TD
     C --> D[Sliding puzzle: solve or skip]
     D --> E[4 sweet wish cards]
     E --> F[8 lesson and motivation cards]
-    F -->|All 8 opened| G[Victory sound and New Year song]
+    F -->|All 8 opened| G[Victory sound and song choice]
     G --> H[YouTube video]
     H --> I[Thank-you message]
     I -->|Play again| A
@@ -67,7 +65,7 @@ For the **Other** relation, the name is optional and the visitor is greeted as a
 | Relation messages | `messages` in `script.js` |
 | Card text | `sweetData` and `lessonData` in `script.js` |
 | YouTube video | `YOUTUBE_LINK` in `script.js` |
-| Your own song | Add `song.mp3` and set `SONG_FILE = "song.mp3"` |
+| Songs | `SONGS` in `script.js` (YouTube ID or your own audio `file`) |
 | Footer | `<footer>` in `index.html` |
 
 To add a new relation, add a radio button in `index.html` and a message with the same key in `script.js`.
@@ -81,7 +79,7 @@ To add a new relation, add a radio button in `index.html` and a message with the
 
 ## 📝 Notes
 
-- The song is an instrumental of *Auld Lang Syne*, generated in the browser.
+- Two songs play through YouTube; *Auld Lang Syne* is generated in the browser. Songs belong to their owners.
 - Browsers allow sound only after the visitor taps or clicks.
 - An embedded YouTube video may not play when the page is opened directly from a computer. Use the hosted link or the **Watch on YouTube** button.
 
